@@ -5,10 +5,12 @@ import DocsPage from "@/pages/docs";
 import PricingPage from "@/pages/pricing";
 import BlogPage from "@/pages/blog";
 import AboutPage from "@/pages/about";
+import { UserProvider } from "./context/UserContext";
 // import UsersPage from "./pages/UsersPage";
 
 function App() {
   return (
+    <UserProvider>
     <Routes>
       <Route element={<IndexPage />} path="/" />
       <Route element={<DocsPage />} path="/allowance" />
@@ -17,6 +19,7 @@ function App() {
       <Route element={<AboutPage />} path="/about" />
       {/* <Route element={<UsersPage />} path="/users" /> */}
     </Routes>
+    </UserProvider>
   );
 }
 

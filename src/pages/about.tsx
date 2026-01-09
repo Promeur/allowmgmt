@@ -1,3 +1,5 @@
+import { useUser } from "@/context/UserContext";
+
 import { title } from "@/components/primitives";
 import DefaultLayout from "@/layouts/default";
 // import { Button } from "@heroui/button";
@@ -7,11 +9,18 @@ import Allowance from "@/components/allowance/display";
 import ListOfPurchases from "@/components/tables/listofpurchases";
 // import ListOfSavings from "@/components/tables/listofsavings";
 // import NewPurchase from "@/components/buttons/newpurchase";
+
 import { useState } from "react";
 
 export default function AboutPage() {
 
+  const { user } = useUser();
+
   const [refeshKey, setRefreshKey] = useState(0);
+
+  if (!user) {
+    return <p>Please log in</p>;
+  }
 
   const refreshAll = () => {
     setRefreshKey(prev => prev + 1);
@@ -32,7 +41,7 @@ export default function AboutPage() {
           <div className="inline-block max-w-lg text-center justify-center">
             {/* <h1 className={title()}>Allowance</h1> */}
             <h4 className={title()}>
-              <Allowance user_id={1} id={1} refreshKey={refeshKey} />
+              <Allowance id={1} refreshKey={refeshKey} />
             </h4>
             
           </div>
@@ -49,7 +58,7 @@ export default function AboutPage() {
           
           <div className="w-md">
             <div className="px-4 w-full">
-              <ListOfPurchases onUpdated={refreshAll} />
+              <ListOfPurchases userId={user.id} onUpdated={refreshAll} />
               {/* <ListOfSavings onUpdated={refreshAll} /> */}
             </div>
             {/* <div className="px-4 w-full">
@@ -58,7 +67,7 @@ export default function AboutPage() {
           </div>
         {/* </div> */}
         <div>
-          <UsersPage id={1}/>
+          <UsersPage id={user.id}/>
         </div>
       </section>
     </DefaultLayout>

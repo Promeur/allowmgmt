@@ -44,7 +44,14 @@ type Allowance ={
 //   purchaseDate: string;
 }
 
-export default function ListOfSavings({onUpdated}:{onUpdated: () => void}){
+// export default function ListOfSavings({onUpdated}:{onUpdated: () => void}){
+export default function ListOfSavings({
+  userId,
+  onUpdated,
+}: {
+  userId: number;
+  onUpdated: () => void;
+}) {
 
   const [page2, setPage2] = useState(1);
   const rowsPerPage2 = 5;
@@ -59,14 +66,14 @@ export default function ListOfSavings({onUpdated}:{onUpdated: () => void}){
   );
 
   const loadAllowance = () => {
-    fetch("http://localhost:8080/api/allowance/1")
+    fetch(`http://localhost:8080/api/allowance/${userId}`)
       .then(res => res.json())
       .then(data => setAllowance(data))
       .catch(err => console.error(err));
   }
   useEffect(() => {
         loadAllowance();
-    }, [1, 1, onUpdated]);
+    }, [userId, 1, onUpdated]);
 
   // useEffect(() => {
   //   fetch("http://localhost:8080/api/purchases/1/1")
@@ -121,7 +128,7 @@ export default function ListOfSavings({onUpdated}:{onUpdated: () => void}){
           </span> */}
           <span className="p-4">
             <AddSavings 
-            user_id={1} 
+            user_id={userId} 
             onUpdated={() => {
               loadAllowance();
               onUpdated();
@@ -154,7 +161,7 @@ export default function ListOfSavings({onUpdated}:{onUpdated: () => void}){
             <TableCell>{p.allowance}</TableCell>
             <TableCell>
                 <Button size="sm" color="success">Select Active Savings</Button>
-                <AddAllowance user_id={1} id={p.id} onUpdated={loadAllowance} />
+                <AddAllowance user_id={userId} id={p.id} onUpdated={loadAllowance} />
                 {/* <Button size="sm">Add Amount</Button> */}
             </TableCell>
           </TableRow>

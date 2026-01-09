@@ -43,7 +43,13 @@ type Purchase ={
   purchaseDate: string;
 }
 
-export default function ListOfPurchases({onUpdated}:{onUpdated: () => void}){
+export default function ListOfPurchases({
+  userId,
+  onUpdated,
+}:{
+  userId: number;
+  onUpdated: () => void;
+}){
 
   const [page, setPage] = useState(1);
   const rowsPerPage = 5;
@@ -58,14 +64,14 @@ export default function ListOfPurchases({onUpdated}:{onUpdated: () => void}){
   );
 
   const loadPurchases = () => {
-    fetch("http://localhost:8080/api/purchases/1/1")
+    fetch(`http://localhost:8080/api/purchases/${userId}/1`)
       .then(res => res.json())
       .then(data => setPurchases(data))
       .catch(err => console.error(err));
   }
   useEffect(() => {
         loadPurchases();
-    }, [1, 1, onUpdated]);
+    }, [userId, 1, onUpdated]);
 
   // useEffect(() => {
   //   fetch("http://localhost:8080/api/purchases/1/1")
@@ -111,7 +117,7 @@ export default function ListOfPurchases({onUpdated}:{onUpdated: () => void}){
           <span className="p-4">
             {/* <Button>New Purchase</Button> */}
             <NewPurchase 
-            user_id={1} 
+            user_id={userId} 
             allowance_id={1} 
             onUpdated={() => {
               loadPurchases();

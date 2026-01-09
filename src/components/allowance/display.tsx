@@ -1,3 +1,5 @@
+import { useUser } from "@/context/UserContext";
+
 import { useEffect, useState } from "react";
 import { Card, CardBody } from "@heroui/card";
 // import { Button } from "@heroui/button";
@@ -17,21 +19,26 @@ type Allowance = {
 
 export default function Allowance(
     { 
-        user_id, 
+        // user_id, 
         id, 
         refreshKey 
     }: { 
-        user_id: number, 
+        // user_id: number, 
         id: number,
         refreshKey: number
     } 
 ){
 
     // const [users, setUsers] = useState([]);
+    const { user } = useUser();
     const [allowance, setAllowance] = useState<Allowance | null>(null);
 
+    if (!user) {
+        return <p>Please log in</p>;
+    }
+
     const loadAllowance = () => {
-        fetch(`http://localhost:8080/api/allowance/${user_id}/${id}`)
+        fetch(`http://localhost:8080/api/allowance/${user.id}/${id}`)
             .then(res => res.json())
             .then(data => setAllowance(data))
             .catch(err => console.error(err));
@@ -39,7 +46,7 @@ export default function Allowance(
 
     useEffect(() => {
         loadAllowance();
-    }, [user_id, id, refreshKey]);
+    }, [user.id, id, refreshKey]);
 
     if (!allowance) {
         return <p>Loading...</p>;
@@ -68,8 +75,8 @@ export default function Allowance(
                         
                     </div>
                     <div className="flex justify-center gap-4 mt-4">
-                        <AddAllowance user_id={user_id} id={id} onUpdated={loadAllowance} />
-                        <ShowSavingsList onUpdated={loadAllowance} />
+                        <AddAllowance user_id={user.id} id={id} onUpdated={loadAllowance} />
+                        <ShowSavingsList userId={user.id} onUpdated={loadAllowance} />
                     </div>
                 {/* ))} */}
                     

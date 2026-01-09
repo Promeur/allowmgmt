@@ -21,9 +21,16 @@ import {
 import ListOfSavings from "../tables/listofsavings";
 // import AddAllowance from "./addallowance";
 
-export default function ShowSavingsList(
-    { onUpdated }:{ onUpdated: () => void }
-){
+// export default function ShowSavingsList(
+//     { onUpdated }:{ onUpdated: () => void }
+// ){
+export default function ShowSavingsList({
+  userId,
+  onUpdated,
+}: {
+  userId: number;
+  onUpdated: () => void;
+}) {
 
     const { isOpen, onOpen, onClose } = useDisclosure();
 
@@ -37,7 +44,7 @@ export default function ShowSavingsList(
             <ModalContent>
                 <ModalHeader> List of Savings </ModalHeader>
                 <ModalBody>
-                    <ListOfSavings onUpdated={onUpdated} />
+                    <ListOfSavings userId={userId} onUpdated={onUpdated} />
                 </ModalBody>
             </ModalContent>
         </Modal>
