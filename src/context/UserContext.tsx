@@ -94,16 +94,25 @@ type UserContextType = {
   logout: () => void;
 };
 
+// export const UserContext = createContext<UserContextType | undefined>(undefined);
+
 const UserContext = createContext<UserContextType | undefined>(undefined);
 
 export function UserProvider({ children }: { children: React.ReactNode }) {
-  const [user, setUser] = useState<User | null>(null);
+//   const [user, setUser] = useState<User | null>(null);
+  const [user, setUser] = useState<User | null>
+  (null)
+  // ({ 
+  //   id: 1, 
+  //   username: "test" 
+  // })
+  ;
 
   const login = (user: User) => setUser(user);
-  const logout = () => setUser(null);
+  const logout = () => setUser(null);//ignore this one atm since setUser has a default value
 
   return (
-    <UserContext.Provider value={{ user, login, logout }}>
+    <UserContext.Provider value={{ user, login, logout}}>
       {children}
     </UserContext.Provider>
   );

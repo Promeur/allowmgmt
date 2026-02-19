@@ -8,6 +8,8 @@ import AddAllowance from "../buttons/addallowance";
 import ShowSavingsList from "../buttons/showsavingslist";
 // import NewPurchase from "../buttons/newpurchase";
 
+import { apiFetch } from "@/api/api";
+
 // import { div } from "framer-motion/client";
 
 type Allowance = {
@@ -37,16 +39,28 @@ export default function Allowance(
         return <p>Please log in</p>;
     }
 
-    const loadAllowance = () => {
-        fetch(`http://localhost:8080/api/allowance/${user.id}/${id}`)
-            .then(res => res.json())
-            .then(data => setAllowance(data))
-            .catch(err => console.error(err));
-    }
+    // const loadAllowance = () => {
+    //     fetch(`http://localhost:8080/api/allowance/${user.id}/${id}`)
+    //         .then(res => res.json())
+    //         .then(data => setAllowance(data))
+    //         .catch(err => console.error(err));
+    // }
+
+    const loadAllowance = async () => {
+        try {
+            const data = await apiFetch<Allowance>(
+            `/allowance/${user.id}/${id}`
+            );
+            setAllowance(data);
+        } catch (err) {
+            console.error(err);
+        }
+    };
 
     useEffect(() => {
+        if(!user) return;
         loadAllowance();
-    }, [user.id, id, refreshKey]);
+    }, [user?.id, id, refreshKey]);
 
     if (!allowance) {
         return <p>Loading...</p>;
